@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrition Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nutrition Tracker</h1>
+            <p class="subtitle">Track your daily nutrition with USDA data</p>
+        </header>
+
+        <div class="api-setup" id="apiSetup">
+            <div class="info-box">
+                <h3>Setup Required</h3>
+                <p>Get a free API key from <a href="https://fdc.nal.usda.gov/api-key-signup.html" target="_blank">USDA FoodData Central</a></p>
+                <input type="text" id="apiKeyInput" placeholder="Enter your API key here">
+                <button onclick="saveApiKey()">Save API Key</button>
+            </div>
+        </div>
+
+        <div class="main-content" id="mainContent" style="display: none;">
+            <!-- Date Display -->
+            <div class="date-section">
+                <h2 id="currentDate"></h2>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <h3>Add Food</h3>
+                <div class="search-bar">
+                    <input type="text" id="foodSearch" placeholder="Search for food (e.g., chicken breast, banana)">
+                    <button onclick="searchFood()">Search</button>
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+
+            <!-- Manual Entry -->
+            <div class="manual-entry">
+                <button onclick="toggleManualEntry()" class="secondary-btn">Add Custom Food</button>
+                <div id="manualForm" class="manual-form" style="display: none;">
+                    <input type="text" id="customName" placeholder="Food name">
+                    <input type="number" id="customCalories" placeholder="Calories">
+                    <input type="number" id="customProtein" placeholder="Protein (g)">
+                    <input type="number" id="customCarbs" placeholder="Carbs (g)">
+                    <input type="number" id="customFat" placeholder="Fat (g)">
+                    <input type="number" id="customServing" placeholder="Serving size (g)" value="100">
+                    <button onclick="addCustomFood()">Add to Log</button>
+                </div>
+            </div>
+
+            <!-- Today's Log -->
+            <div class="log-section">
+                <h3>Today's Food Log</h3>
+                <div id="foodLog" class="food-log"></div>
+            </div>
+
+            <!-- Daily Totals -->
+            <div class="totals-section">
+                <h3>Daily Totals</h3>
+                <div class="totals-grid">
+                    <div class="total-card">
+                        <div class="total-label">Calories</div>
+                        <div class="total-value" id="totalCalories">0</div>
+                    </div>
+                    <div class="total-card">
+                        <div class="total-label">Protein</div>
+                        <div class="total-value" id="totalProtein">0g</div>
+                    </div>
+                    <div class="total-card">
+                        <div class="total-label">Carbs</div>
+                        <div class="total-value" id="totalCarbs">0g</div>
+                    </div>
+                    <div class="total-card">
+                        <div class="total-label">Fat</div>
+                        <div class="total-value" id="totalFat">0g</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="settings-section">
+                <button onclick="clearApiKey()" class="danger-btn">Clear API Key</button>
+                <button onclick="clearTodayLog()" class="secondary-btn">Clear Today's Log</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
